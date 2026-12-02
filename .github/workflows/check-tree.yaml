@@ -1,0 +1,35 @@
+name: Check tree
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  check-tree:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verifier l'arborescence
+        run: |
+          for d in site site/img site/css site/js src; do
+            test -d "$d" || { echo "Dossier manquant : $d"; exit 1; }
+          done
+
+      - name: site ne contient que .html ou .php
+        run: |
+          bad=$(find site -maxdepth 1 -type f ! -name '*.html' ! -name '*.php')
+          if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
+
+      - name: img ne contient que .png ou .jpg
+        run: |
+          bad=$(find site/img -type f ! -name '*.png' ! -name '*.jpg')
+          if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
+
+      - name: css ne contient que .css
+        run: |
+          bad=$(find site/css -type f ! -name '*.css')
+          if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
+
+      - name: js ne contient que .js
+        run: |
+          bad=$(find site/js -type f ! -name '*.js')
+          if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
