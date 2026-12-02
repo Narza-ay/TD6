@@ -1,5 +1,8 @@
 name: Qualite Code Action
-on: [push]
+on:
+  push:
+  pull_request:
+    branches: [main]
 jobs:
   demo:
     runs-on: ubuntu-latest
